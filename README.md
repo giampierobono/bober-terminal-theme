@@ -1,17 +1,28 @@
 # Bober Terminal
 
 A dark Home Assistant theme: black glass, neon green and cyan accents,
-monospace type and subtle scanlines. It restyles the whole frontend
-(dashboards, dialogs, settings pages, forms) and exposes its palette as
-`--bober-*` CSS variables.
+monospace type and subtle scanlines. Set app-wide, it restyles the whole
+frontend (dashboards, dialogs, settings pages, forms); set per view, it styles
+that view's content. It exposes its palette as `--bober-*` CSS variables.
 
 ## Screenshots
 
-<!-- Screenshots are added under docs/ in a later release. -->
-![Dashboard](docs/dashboard.png)
-![Settings](docs/settings.png)
+<!-- Screenshots: docs/dashboard.png, docs/settings.png (added before the first release) -->
 
 ## Installation
+
+### Prerequisite
+
+HACS only copies the file into `<config>/themes/bober-terminal/`. The theme
+appears only if `configuration.yaml` loads themes:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+After installing, reload themes (the `frontend.reload_themes` action) or
+restart Home Assistant.
 
 ### HACS, as a custom repository
 
@@ -72,7 +83,7 @@ are excluded from these rules.
 
 ## Pairs with Bober Terminal Cards
 
-Bober Terminal Cards is a companion set of custom cards that read these
+[Bober Terminal Cards](https://github.com/giampierobono/bober-terminal-cards) is a companion set of custom cards that read these
 variables, with fallbacks, so they also work without the theme.
 
 ## Development

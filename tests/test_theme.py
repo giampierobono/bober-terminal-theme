@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -6,7 +7,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 # Git internals, planning scratch and git-ignored tooling output.
 SKIP_DIRS = {".git", ".superpowers", ".venv", ".pytest_cache", "__pycache__"}
-THEME = yaml.safe_load(open(ROOT / "themes/bober-terminal.yaml"))
+THEME_PATH = ROOT / "themes/bober-terminal.yaml"
+with THEME_PATH.open() as _f:
+    THEME = yaml.safe_load(_f)
 
 
 def test_single_theme_named_bober_terminal():
@@ -22,7 +25,7 @@ def test_palette_variables_renamed():
     t = THEME["Bober Terminal"]
     assert t["bober-green"] == "#00ff9c" and t["bober-red"] == "#ff3b5c"
     assert not any(k.startswith("hk-") for k in t)
-    assert "var(--hk-" not in (ROOT / "themes/bober-terminal.yaml").read_text()
+    assert "var(--hk-" not in THEME_PATH.read_text()
 
 
 def test_fonts_2025_5():
@@ -50,5 +53,28 @@ def test_no_homelab_references():
 
 
 def test_hacs_json():
-    h = json.load(open(ROOT / "hacs.json"))
+    with (ROOT / "hacs.json").open() as f:
+        h = json.load(f)
     assert h == {"name": "Bober Terminal", "render_readme": True, "homeassistant": "2025.5.0"}
+
+
+def test_modes_only_dark():
+    assert list(THEME["Bober Terminal"]["modes"]) == ["dark"]
+
+
+def test_card_mod_values_are_strings():
+    t = THEME["Bober Terminal"]
+    for k, v in t.items():
+        if k.startswith("card-mod-"):
+            assert isinstance(v, str), k
+
+
+def test_card_exclusion_selector_twice():
+    sel = "ha-card:not(.button-card-main):not(.bober-card)"
+    assert THEME["Bober Terminal"]["card-mod-card"].count(sel) == 2
+
+
+def test_referenced_bober_vars_are_defined():
+    t = THEME["Bober Terminal"]
+    for name in set(re.findall(r"var\(--(bober-[\w-]+)", THEME_PATH.read_text())):
+        assert name in t, f"--{name} referenced but not defined"

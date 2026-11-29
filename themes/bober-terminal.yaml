@@ -64,7 +64,6 @@ Bober Terminal:
   sidebar-text-color: "var(--bober-text)"
   sidebar-selected-icon-color: "var(--bober-green)"
   sidebar-selected-text-color: "var(--bober-green)"
-
   sidebar-icon-color: "var(--bober-dim)"
 
   # Dialogs (more-info, confirmations) and popup surfaces
