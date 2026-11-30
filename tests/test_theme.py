@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -41,6 +42,9 @@ def test_card_mod_extras_optional_and_exclusive():
 
 
 def test_no_homelab_references():
+    # Personal words stay out of the repo: set BOBER_FORBIDDEN_WORDS="word1,word2" locally.
+    extra = [w.strip().lower() for w in os.environ.get("BOBER_FORBIDDEN_WORDS", "").split(",")]
+    words = ("hk_", "button_card_templates", "homelab", *[w for w in extra if w])
     for p in ROOT.rglob("*"):
         if (
             p.is_file()
@@ -48,7 +52,7 @@ def test_no_homelab_references():
             and p.name != "test_theme.py"
         ):
             text = p.read_text(errors="ignore").lower()
-            for word in ("hk_", "button_card_templates", "localuser", "homelab"):
+            for word in words:
                 assert word not in text, f"{word} in {p}"
 
 
