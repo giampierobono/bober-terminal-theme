@@ -78,3 +78,36 @@ def test_referenced_bober_vars_are_defined():
     t = THEME["Bober Terminal"]
     for name in set(re.findall(r"var\(--(bober-[\w-]+)", THEME_PATH.read_text())):
         assert name in t, f"--{name} referenced but not defined"
+
+
+DARK = THEME["Bober Terminal"]["modes"]["dark"]
+
+
+def test_primary_palette_is_cyan_not_default_blue():
+    # HA's default primary ramp is blue (#18bcf2, #37c8fd, #009ac7). Buttons,
+    # radios, switches and links read it through --ha-color-fill-primary-*.
+    ramp = [f"ha-color-primary-{n}" for n in
+            ("05", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95")]
+    for key in ramp:
+        assert re.fullmatch(r"#[0-9a-f]{6}", DARK[key]), key
+        r, g, b = (int(DARK[key][i:i + 2], 16) for i in (1, 3, 5))
+        assert r <= g and r <= b, f"{key} is not cyan"
+    assert DARK["ha-color-primary-60"] == "#00e5ff"
+
+
+def test_focus_ring_and_links_use_theme_colors():
+    assert DARK["ha-color-focus"] == "var(--bober-cyan)"
+    assert DARK["ha-color-text-link"] == "var(--bober-cyan)"
+
+
+def test_form_control_borders_and_text_tokens():
+    # --wa-form-control-border-color reads --ha-color-border-neutral-*.
+    assert DARK["ha-color-border-neutral-quiet"] == "rgba(0,255,156,0.25)"
+    assert DARK["ha-color-border-neutral-normal"] == "var(--bober-dim)"
+    assert DARK["ha-color-text-primary"] == "var(--bober-text)"
+    assert DARK["ha-color-text-secondary"] == "var(--bober-dim)"
+
+
+def test_valve_state_color_not_default_blue():
+    # The more-info valve slider falls back to the default #2196f3.
+    assert THEME["Bober Terminal"]["state-valve-active-color"] == "var(--bober-cyan)"

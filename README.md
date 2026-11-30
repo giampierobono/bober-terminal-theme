@@ -7,7 +7,14 @@ that view's content. It exposes its palette as `--bober-*` CSS variables.
 
 ## Screenshots
 
-<!-- Screenshots: docs/dashboard.png, docs/settings.png (added before the first release) -->
+![Bober Terminal on a dashboard](docs/images/themes-dashboard.png)
+
+![Bober Terminal on the settings pages](docs/images/themes-settings.png)
+
+![Bober Terminal on a phone](docs/images/themes-mobile.png)
+
+All screenshots were taken without card-mod installed: the extras below are
+optional.
 
 ## Installation
 
@@ -58,7 +65,8 @@ find it by searching for "Bober Terminal".
       theme: Bober Terminal
   ```
 
-The theme is dark-only and requires Home Assistant 2025.5.0 or newer.
+The theme is dark-only (it stays dark even when your profile is set to light
+mode) and requires Home Assistant 2025.5.0 or newer.
 
 ## Optional extras with card-mod
 
