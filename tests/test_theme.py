@@ -111,3 +111,7 @@ def test_form_control_borders_and_text_tokens():
 def test_valve_state_color_not_default_blue():
     # The more-info valve slider falls back to the default #2196f3.
     assert THEME["Bober Terminal"]["state-valve-active-color"] == "var(--bober-cyan)"
+
+
+def test_neutral_border_loud_token():
+    assert DARK["ha-color-border-neutral-loud"] == "var(--bober-text)"
