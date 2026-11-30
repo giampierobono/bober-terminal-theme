@@ -2,10 +2,10 @@
 
 ## 1.0.0 — 2026-11-30
 
-First release of the Bober Terminal theme.
+First public release.
 
-- Recolour Home Assistant's default blue primary ramp, focus ring, link and
-  neutral border tokens (`ha-color-*`) to the theme's cyan and green, so
-  buttons, radios, switches and form controls match; the valve slider now uses
-  the theme cyan.
-- Add screenshots to the README.
+- The Bober Terminal theme gives Home Assistant a black background, green and cyan text and monospace fonts.
+- It recolours Home Assistant's own controls: buttons, switches, radios, sliders, the focus ring and links.
+- It stays dark when the profile is in light mode.
+- It sets the `--bober-*` variables used by [Bober Terminal Cards](https://github.com/giampierobono/bober-terminal-cards).
+- card-mod is optional.
