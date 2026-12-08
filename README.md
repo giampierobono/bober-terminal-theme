@@ -5,6 +5,12 @@ monospace type and subtle scanlines. Set app-wide, it restyles the whole
 frontend (dashboards, dialogs, settings pages, forms); set per view, it styles
 that view's content. It exposes its palette as `--bober-*` CSS variables.
 
+[![HACS: custom repository](https://img.shields.io/badge/HACS-custom%20repository-41BDF5)](#hacs-as-a-custom-repository)
+[![Release](https://img.shields.io/github/v/release/giampierobono/bober-terminal-theme?color=00FF9C)](https://github.com/giampierobono/bober-terminal-theme/releases/latest)
+[![Validate](https://github.com/giampierobono/bober-terminal-theme/actions/workflows/validate.yml/badge.svg)](https://github.com/giampierobono/bober-terminal-theme/actions/workflows/validate.yml)
+[![Home Assistant 2025.5+](https://img.shields.io/badge/Home%20Assistant-2025.5%2B-18BCF2)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-00FF9C)](LICENSE)
+
 ## Screenshots
 
 ![Bober Terminal on a dashboard](docs/images/themes-dashboard.png)
