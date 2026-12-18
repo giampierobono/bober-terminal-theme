@@ -39,7 +39,8 @@ restart Home Assistant.
 
 ### HACS
 
-1. In HACS, search for **Bober Terminal**.
+1. In HACS (**Settings → Marketplace** on recent Home Assistant versions), search for
+   **Bober Terminal**.
 2. Download it and restart Home Assistant (or reload themes).
 
 ### Manual

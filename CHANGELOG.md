@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-18
+
+- The README explains how to install from the HACS default store, without adding a custom repository.
+- Documentation only: the theme works exactly as before.
+
 ## 1.0.0 — 2026-11-30
 
 First public release.
